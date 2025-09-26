@@ -26,6 +26,8 @@ export function ArousalIndicator({ latestEntry }: ArousalIndicatorProps) {
       setTimeString(latestEntry.timestamp.toLocaleTimeString());
     }
   }, [latestEntry]);
+  
+  const circumference = 226; // approx. perimeter of the diamond
 
   return (
     <Card className="text-center">
@@ -36,30 +38,27 @@ export function ArousalIndicator({ latestEntry }: ArousalIndicatorProps) {
       <CardContent className="flex flex-col items-center justify-center gap-4 pb-6">
         <div className="relative h-48 w-48">
           <svg className="h-full w-full" viewBox="0 0 100 100">
-            <circle
+            <path
+              d="M50 10 L90 50 L50 90 L10 50 Z"
               className="stroke-current text-gray-200 dark:text-gray-700"
               strokeWidth="10"
-              cx="50"
-              cy="50"
-              r="40"
               fill="transparent"
-            ></circle>
-            <circle
-              className={cn(
+              strokeLinejoin="round"
+            />
+            <path
+              d="M50 10 L90 50 L50 90 L10 50 Z"
+               className={cn(
                 "stroke-current transition-all duration-500",
                 level > 7 ? "text-primary/70" : level > 4 ? "text-primary/80" : "text-primary"
               )}
               strokeWidth="10"
-              cx="50"
-              cy="50"
-              r="40"
               fill="transparent"
-              strokeDasharray="251.2"
-              strokeDashoffset={`calc(251.2 - (251.2 * ${level * 10}) / 100)`}
+              strokeLinejoin="round"
               strokeLinecap="round"
-              transform="rotate(-90 50 50)"
-            ></circle>
-            <text x="50" y="50" textAnchor="middle" dy=".3em" className="text-5xl font-bold fill-current text-foreground">
+              strokeDasharray={circumference}
+              strokeDashoffset={circumference - (circumference * level) / 10}
+            />
+            <text x="50" y="55" textAnchor="middle" dy=".3em" className="text-5xl font-bold fill-current text-foreground">
               {level}
             </text>
           </svg>
