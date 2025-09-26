@@ -8,7 +8,7 @@ import { ArousalLog } from '@/components/dashboard/arousal-log';
 import { StrategiesSuggestion } from '@/components/dashboard/strategies-suggestion';
 
 const initialArousalData: ArousalEntry[] = [
-  { id: '3', level: 6, timestamp: new Date(Date.now() - 3600000 * 3), notes: 'Team meeting presentation.' },
+  { id: '3', level: 7, timestamp: new Date(Date.now() - 3600000 * 3), notes: 'Team meeting presentation.' },
   { id: '2', level: 3, timestamp: new Date(Date.now() - 3600000 * 6), notes: 'Relaxing with music.' },
   { id: '1', level: 8, timestamp: new Date(Date.now() - 3600000 * 24), notes: 'Unexpected traffic jam.' },
 ];
