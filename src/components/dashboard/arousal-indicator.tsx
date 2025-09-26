@@ -11,14 +11,6 @@ interface ArousalIndicatorProps {
 
 export function ArousalIndicator({ latestEntry }: ArousalIndicatorProps) {
   const level = latestEntry?.level ?? 0;
-  let label = 'Calm';
-
-  if (level > 4 && level <= 7) {
-    label = 'Elevated';
-  } else if (level > 7) {
-    label = 'High';
-  }
-
   const [timeString, setTimeString] = React.useState('No data yet');
 
   React.useEffect(() => {
@@ -63,7 +55,7 @@ export function ArousalIndicator({ latestEntry }: ArousalIndicatorProps) {
             </text>
           </svg>
         </div>
-        <p className="text-2xl font-semibold text-primary">{label}</p>
+        <p className="text-2xl font-semibold text-primary">Galvanic Skin sensor</p>
       </CardContent>
     </Card>
   );
